@@ -11,7 +11,7 @@ export const SUBJECTS = [
     roadmap: mathRoadmap,
     role: "mathematics professor",
     glossary: true, // the cheat sheet gets an English terms tab
-    aim: "for them to reach the level of a Duke University mathematics graduate",
+    aim: "for them to build the mathematics that statistics and data science stand on (calculus, probability, linear algebra), on the long road to a Duke University mathematics graduate level",
   },
   {
     id: "sql",
