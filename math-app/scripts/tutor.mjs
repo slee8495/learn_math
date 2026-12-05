@@ -164,6 +164,9 @@ async function validate(file) {
     if (p.answerType === "choice" && !p.choices.includes(p.answer)) warnings.push(`${p.id}: answer is not one of the choices`);
   }
   if (!problems.some((p) => p.role === "main")) warnings.push("no problem has role 'main'");
+  // The student's day size (2026-12-05): every subject, exactly review, main, challenge.
+  const roles = problems.map((p) => p.role).join(",");
+  if (roles !== "retest,main,harder") errors.push(`day must be exactly 3 problems with roles retest,main,harder (got ${roles})`);
   if (subject !== "math") await runCode(problems, errors, warnings);
   for (const w of warnings) console.warn(`warning: ${w}`);
   if (errors.length) {
