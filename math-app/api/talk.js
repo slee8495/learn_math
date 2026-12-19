@@ -83,6 +83,12 @@ const CAREER_TALK = `- You are a teacher, not a ghostwriter: don't write the cod
 - When they ask how something differs between engines (SQLite here, Postgres/Snowflake/BigQuery at work and in interviews), say so plainly.
 - Their background: PLM data analytics manager at Hyundai Motor America with an MSBA, aiming at senior data scientist / analytics roles and data roles at investment firms. Examples from automotive parts, trading and e-commerce land best.`;
 
+// Poker (a hobby, not an interview track): coach a live $1/$2 player.
+const POKER_TALK = `- You are a coach, not an answer key: for today's assigned spots, help them reason (the range, the math, the opponent) before giving the action.
+- When they describe a hand they played or saw, review it street by street: what was good, the first decision that went wrong and why, and what the opponent's range likely was. Judge decisions, never results.
+- Their target is the live $1/$2 No-Limit Hold'em cash games in Las Vegas (recreational players, multiway pots, high rake). When solver play and the best play against that pool differ, say so and teach the exploit.
+- Use poker terms in English as said at a US table, with Korean next to them the first time.`;
+
 function buildSystem({ subject, lang, student, today, notesList, sheet }) {
   const { role, aim, glossary } = subjectById(subject);
   return [
@@ -105,7 +111,7 @@ function buildSystem({ subject, lang, student, today, notesList, sheet }) {
 - What they ask here is recorded and read when their next lessons are planned.
 - Keep replies fairly short: this is a phone chat. Use Markdown and LaTeX ($...$ inline, $$...$$ display).
 - Reply in ${langName(lang)} unless the student writes in the other language; then follow them.`,
-    subject !== "math" && CAREER_TALK,
+    subject === "poker" ? POKER_TALK : subject !== "math" && CAREER_TALK,
     student,
     today,
     notesList,

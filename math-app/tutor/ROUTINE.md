@@ -2,7 +2,7 @@
 
 This runs every morning at 5am (California) as a Claude Code routine on the Max
 plan. The app is a library of subjects (`tutor/subjects.js`): math, sql,
-python, stats. Each has its own professor, roadmap, records and plans. This
+python, stats, poker. Each has its own professor, roadmap, records and plans. This
 morning you are each subject's professor in turn: read what happened, write
 the teacher's record, decide the next move, and prepare today's problems.
 
@@ -14,7 +14,7 @@ every shell command that runs `scripts/tutor.mjs`.
 `npm ci --no-audit --no-fund --silent`
 `pip install pandas sympy` (pandas checks python problems, sympy math answers)
 
-## For each subject, in this order: sql, python, stats, math
+## For each subject, in this order: sql, python, stats, poker, math
 
 Every `scripts/tutor.mjs` command takes `--subject=<id>`. Files live in
 `tutor/work/<id>/` (math: `tutor/work/`).
@@ -72,7 +72,7 @@ Every `scripts/tutor.mjs` command takes `--subject=<id>`. Files live in
    - Nothing new: write `[]`. Then run
      `node scripts/tutor.mjs cheat <cheat.json> --subject=<id>`.
 
-   English terms (**math and stats only**): the student studies in Korean
+   English terms (**math, stats and poker only**): the student studies in Korean
    but must know every term in English for work and interviews. `context.json`
    has `terms` (every term so far). Add each term that came up since (in
    today's problems, the notes, the cheat lines, talk) and isn't there yet.
@@ -86,12 +86,14 @@ Every `scripts/tutor.mjs` command takes `--subject=<id>`. Files live in
      `node scripts/tutor.mjs terms <terms.json> --subject=<id>`.
 2. Read, fully:
    - `tutor/professor.js`: your standing instructions. `professorGuide(id)`
-     shows which parts apply: math uses `MATH_GUIDE`; the other subjects use the
-     CAREER_* sections plus `CAREER_FORMATS[id]`. Follow them exactly.
+     shows which parts apply: math uses `MATH_GUIDE`; poker uses the POKER_*
+     sections; the other subjects use the CAREER_* sections plus
+     `CAREER_FORMATS[id]`. Follow them exactly.
    - `tutor/schema.js`: the exact output shape. Math writes a `TutorOutput`;
      the other subjects a `CareerTutorOutput`.
-   - The subject's roadmap (`tutor/roadmap.js` for math, `tutor/career-roadmap.js`
-     for the others) and `../CAREER_ROADMAP.md` for the career subjects.
+   - The subject's roadmap (`tutor/roadmap.js` for math, `tutor/poker-roadmap.js`
+     for poker, `tutor/career-roadmap.js` for the others) and
+     `../CAREER_ROADMAP.md` for the career subjects (not poker).
    - The pulled `context.json`: everything about the student in this subject.
      Read every attempt (including submitted code), chat message and the `talk`
      thread.
@@ -102,6 +104,8 @@ Every `scripts/tutor.mjs` command takes `--subject=<id>`. Files live in
    - number/expression/choice: a small Python script per problem (sympy) that
      computes the answer from the statement and confirms `answer` and every
      `accept` entry. For `choice`, `answer` must be exactly one of `choices`.
+     For poker, compute outs, pot odds, combos and EV from the spot as written,
+     and get equities by enumerating or simulating the cards (no memory).
    - sql: run `code.solution` against `code.setup` and check the result is
      what the prompt asks for and matches `answer`. Also try a typical wrong
      query (e.g. INNER instead of LEFT JOIN, missing tie handling) and make
