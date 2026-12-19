@@ -6,9 +6,9 @@
 //   node scripts/tutor.mjs push <file> [date]   -> stores it as the plan for date (default: context's today)
 //   node scripts/tutor.mjs notes <file>         -> adds a JSON array of Notes to the notes tab
 //   node scripts/tutor.mjs cheat <file>         -> adds or sharpens a JSON array of CheatLines
-//   node scripts/tutor.mjs terms <file>         -> adds or sharpens a JSON array of Terms (math, stats)
+//   node scripts/tutor.mjs terms <file>         -> adds or sharpens a JSON array of Terms (math, stats, poker)
 //
-// Add --subject=<math|sql|python|stats> to work on that subject (default math;
+// Add --subject=<math|sql|python|stats|poker> to work on that subject (default math;
 // other subjects use tutor/work/<subject>/). For sql and python problems,
 // validate also runs every reference solution on its setup data: SQL with
 // sql.js (the same engine the app uses), Python with the local python3 + pandas.
@@ -254,6 +254,6 @@ if (cmd === "pull") {
     console.log("Pushed:", JSON.stringify(call("POST", { subject, terms: result.data })));
   }
 } else {
-  console.log("usage: node scripts/tutor.mjs pull | validate <file> | push <file> [date] | notes <file> | cheat <file> | terms <file>  [--subject=math|sql|python|stats]");
+  console.log("usage: node scripts/tutor.mjs pull | validate <file> | push <file> [date] | notes <file> | cheat <file> | terms <file>  [--subject=math|sql|python|stats|poker]");
   process.exit(1);
 }

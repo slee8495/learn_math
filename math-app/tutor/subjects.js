@@ -1,5 +1,6 @@
 import mathRoadmap from "./roadmap.js";
 import { python, sql, stats } from "./career-roadmap.js";
+import { poker } from "./poker-roadmap.js";
 
 // The library: every subject has its own roadmap, professor, plans, records
 // and talk thread. `code` is the language its coding problems are written in.
@@ -36,6 +37,14 @@ export const SUBJECTS = [
     role: "statistics and case-interview coach",
     glossary: true,
     aim: "for them to answer statistics, experimentation and business/investment case questions in data interviews clearly and with structure",
+  },
+  {
+    id: "poker",
+    name: { ko: "포커", en: "Poker" },
+    roadmap: poker,
+    role: "No-Limit Texas Hold'em coach",
+    glossary: true, // poker is played in English at the table
+    aim: "for them to become a winning player in the live $1/$2 No-Limit Hold'em cash games in Las Vegas",
   },
 ];
 
